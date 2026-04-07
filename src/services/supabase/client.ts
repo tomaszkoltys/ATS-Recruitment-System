@@ -1,12 +1,12 @@
 import { createClient } from "@supabase/supabase-js";
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
+
+console.log("URL", import.meta.env.VITE_SUPABASE_URL);
+console.log("KEY", import.meta.env.VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY);
 
 export const supabase =
   supabaseUrl && supabaseAnonKey
     ? createClient(supabaseUrl, supabaseAnonKey)
     : null;
-
-console.log("SUPABASE URL", import.meta.env.VITE_SUPABASE_URL);
-console.log("SUPABASE CLIENT", supabase);

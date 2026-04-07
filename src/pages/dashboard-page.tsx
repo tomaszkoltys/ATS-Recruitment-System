@@ -1,6 +1,7 @@
-import { ShellLayout } from "@/components/ui/shell-layout";
 import { CandidatePipelineCard } from "@/components/data-display/candidate-pipeline-card";
 import { DashboardStatsCard } from "@/components/data-display/dashboard-stats-card";
+import { ShellLayout } from "@/components/ui/shell-layout";
+import { useAuth } from "@/modules/auth/hooks/use-auth";
 
 const stats = [
   { label: "Active candidates", value: "128", helper: "+12 this week" },
@@ -9,6 +10,8 @@ const stats = [
 ];
 
 export function DashboardPage() {
+  const { user } = useAuth();
+
   return (
     <ShellLayout>
       <div className="space-y-8">
@@ -22,6 +25,9 @@ export function DashboardPage() {
           <p className="max-w-2xl text-sm text-slate-600">
             Start here with a clean app shell, global state, router and Tailwind
             ready for candidates, jobs, comments and realtime features.
+          </p>
+          <p className="text-sm font-medium text-slate-700">
+            Signed in as {user?.email ?? "unknown user"}
           </p>
         </section>
 
